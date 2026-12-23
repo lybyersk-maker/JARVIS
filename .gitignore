@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+*.wav
+*.mp3
+*.json
+*.db
+*.sqlite*
+*.log
