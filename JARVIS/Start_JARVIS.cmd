@@ -2,6 +2,10 @@
 setlocal
 cd /d "%~dp0" || goto failed
 echo Starting JARVIS...
+if exist "%LOCALAPPDATA%\JarvisSpeech2\voice-runtime-v2\Scripts\python.exe" (
+    "%LOCALAPPDATA%\JarvisSpeech2\voice-runtime-v2\Scripts\python.exe" "jarvis_restored.py"
+    goto done
+)
 if exist "%LOCALAPPDATA%\JarvisSpeech2\runtime\Scripts\python.exe" (
     "%LOCALAPPDATA%\JarvisSpeech2\runtime\Scripts\python.exe" "jarvis_restored.py"
     goto done

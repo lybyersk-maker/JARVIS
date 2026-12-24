@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-FILES = ("jarvis_restored.py", "reference_voice.py", "jarvis_reference.wav", "Start_JARVIS.cmd")
+FILES = ("jarvis_restored.py", "reference_voice.py", "voice_runtime.py", "british.py", "local_routes.json", "jarvis_reference.wav", "Start_JARVIS.cmd")
 LINKS = r"""
 $ErrorActionPreference = 'Stop'
 $ws = New-Object -ComObject WScript.Shell
@@ -14,7 +14,7 @@ foreach ($folder in @('Desktop','Programs')) {
     $dir = [Environment]::GetFolderPath([Environment+SpecialFolder]$folder)
     if (!$dir) { throw "No Windows folder for $folder" }
     for ($i = 1; $i -le 100; $i++) {
-        $name = if ($i -eq 1) { 'JARVIS' } else { "JARVIS ($i)" }
+        $name = if ($i -eq 1) { 'JARVIS Voice 2' } else { "JARVIS Voice 2 ($i)" }
         $path = Join-Path $dir ($name + '.lnk')
         $link = $ws.CreateShortcut($path)
         if (Test-Path -LiteralPath $path) {

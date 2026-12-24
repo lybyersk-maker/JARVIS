@@ -1,0 +1,32 @@
+# JARVIS Voice 2 • Windows test build
+
+## Installation and rollback
+
+Close the old dashboard. Run the private JARVIS_Voice_2.cmd in a normal Windows account. Python 3 and internet access are needed for first setup. A separate Python 3.11 environment and a verified Kokoro archive (about 334 MiB compressed) are used. Allow time for extraction. Existing local Ollama models are reused. The installer adds JARVIS Voice 2 shortcuts to the Desktop and Start menu. It does not enable sign-in startup. Normal launch starts the existing hands-free listener. Press Esc to pause. The older JARVIS shortcut and runtime remain available. To roll back, close Voice 2 and use the old shortcut. Both builds share existing memory and microphone preferences. Do not remove the JarvisSpeech2 folder.
+
+Start_JARVIS.cmd launches jarvis_restored.py. That file was verified against the preceding standalone package. A particular PC can still be running an older copy. Check the window title for Voice 2. The repository omits the private reference WAV and profile routing data, which are included only in the private kit. Run python -m unittest discover -s JARVIS from the repository root with NumPy and requests installed. Private-kit tests skip when assets are missing. To build privately, put the source files and both local assets together and run python build_setup.py from a separate output directory. Never publish the resulting installer.
+
+## Operation
+
+The greeting is “Welcome back, sir. All systems online.” George is the default. Voice provides Daniel, Lewis and Reference, speed, volume, device, buffer, streaming, interruption shortcut and restore defaults. Save and restart to apply. Native pitch and no effects are deliberate safety limits. The existing dashboard microphone picker is available while paused. Stop voice or Ctrl + period interrupts while the dashboard has focus. Cancellation discards stale results and pending speech. A native synthesis call or blocked HTTP read can still take time to finish. The microphone waits for the speaker to finish and an additional 150 ms before rearming. This is half duplex. Voice barge-in and acoustic echo cancellation are not enabled.
+
+Pause mic and wait for MIC OFF, then choose Voice → Sound check. Confirm to play the greeting through speakers. The selected mic listens briefly. Audio and recognised words are discarded. A fixed prompt also tests the local Ollama service. The displayed word count is a rough check, not a perceptual test. Headphones can prevent the mic from hearing the greeting. If the sample files sound clear but speaker playback is choppy, try the intended output and 200 ms buffering. Listen for cut endings, gaps, robotic consonants and missed words. Compare an ordinary reply and the longer test below. Stop and restart, try the same command twice and interrupt an answer. A high peak near 100% warrants checking input gain. Do not send any private recordings.
+
+Voice → Open local diagnostics shows rotating voice.log in %LOCALAPPDATA%/JarvisSpeech2. Fields cover detection and endpoint silence, transcription, model warmup, load, first text, generation, synthesis, PCM packing, first audio write, estimated device latency, playback errors, underflows, CPU, RAM and Ollama GPU model allocation where reported. GPU utilisation is not measured. First write is not acoustic onset. Wait-for-wake includes user idle time. Normal memory settings are separate. Voice → Local Codex asks before launching an existing codex.exe in an empty directory or opening the official setup guide. This does not connect a chat session to the PC or automatically share files.
+
+## Benchmark record
+
+Same Linux AMD EPYC 9V74 workspace, CPU inference. Single observations, variable shared load, not medians or Windows timings. Whisper tiny.en int8 recogniser and local TTS models were loaded once per run. Input phrases and the path through synth were held constant. Each row times one whole render before WAV packing, including the old equalisation. The unstreamed long result isolates the voice change.
+
+| Input | Original ZipVoice | Kokoro George |
+|---|---:|---:|
+| Welcome back, sir. All systems online. | 2.685 s | 1.425 s |
+| Of course. What did you have in mind? | 2.611 s | 1.175 s |
+| The workshop is ready. I've checked the schedule, and there's plenty of time to finish the project before dinner. | 5.870 s | 3.091 s |
+| Engine initialisation with files present | 2.600 s | 0.770 s |
+
+A separate George render of just the first sentence took 0.981 s. It is not an end-to-end timing. PCM packing took approximately 0.4–0.7 ms. Local Whisper on the new files took 0.158–0.524 s. Endpoint thresholds went from 800–1120 ms to 640–720 ms in 80 ms blocks. Verify pauses in real speech before treating this as a gain. The app already warmed Llama 3.2 (3B preferred, installed variants supported) and requested a two-hour keep-alive. The original client waited for the final token. Complete sentences now start synthesis earlier, subject to punctuation and content type. Long second sentences may leave a gap. AI and speaker targets are not certified.
+
+A direct probe compared the same ZipVoice raw and filtered samples. The input about 42 percent and 3:15 lost both numbers before filtering in the Whisper transcription. No clipping was measured. Number expansion and Kokoro recovered both values in the transcript, with the time transcribed as 315. An experimental lexicon-only path dropped “systems” and was rejected. The chosen path uses British phonemes and a British male style. No pitch shifts, equaliser or metallic layers. The two preview files join the greeting and conversational line with a short silent gap. Subjective quality and the cause of the reported Windows distortion are still open.
+
+40 private-kit tests passed on Linux, including mock audio conversion, underflow handling, endpoint detection, cache scope, stale results, cancellation, 120 consecutive queued responses, 100 rapid changes, CPU contention with a background hashing worker, failure and restart cases. Real model inference was tested separately. No physical Windows devices, live local Ollama, real echo, sustained high CPU/GPU, full wake-word test, or Windows installation were verified. Automatic review stopped additional model and wake checks over an unexpected Microsoft telemetry connection. Payload unknown. Explicit ONNX Runtime telemetry disabling was added after these checks. The final Windows runtime and independent native libraries have not been verified network-silent.

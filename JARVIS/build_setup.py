@@ -30,7 +30,7 @@ exit /b 1
 
 def build():
     source = Path(__file__).resolve().parent
-    target = Path.cwd() / "JARVIS_Setup.cmd"
+    target = Path.cwd() / "JARVIS_Voice_2.cmd"
     entry = (source / "install.py").read_text(encoding="utf-8")
     entry = entry.replace("source = Path(__file__).resolve().parent",
                           "from zipfile import Path as ArchivePath\n    source = ArchivePath(sys.argv[0])")
@@ -41,7 +41,7 @@ def build():
         output.write(HEADER.replace("\n", "\r\n").encode("ascii"))
         with ZipFile(output, "w", ZIP_DEFLATED) as archive:
             archive.writestr("__main__.py", entry)
-            for name in ("jarvis_restored.py", "reference_voice.py", "jarvis_reference.wav", "Start_JARVIS.cmd"):
+            for name in ("jarvis_restored.py", "reference_voice.py", "voice_runtime.py", "british.py", "local_routes.json", "jarvis_reference.wav", "Start_JARVIS.cmd"):
                 archive.write(source / name, name)
 
 if __name__ == "__main__":
