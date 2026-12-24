@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-FILES = ("jarvis_restored.py", "reference_voice.py", "voice_runtime.py", "british.py", "local_routes.json", "jarvis_reference.wav", "Start_JARVIS.cmd")
+FILES = ("jarvis_restored.py", "reference_voice.py", "voice_runtime.py", "british.py", "Start_JARVIS.cmd")
 LINKS = r"""
 $ErrorActionPreference = 'Stop'
 $ws = New-Object -ComObject WScript.Shell
@@ -36,8 +36,11 @@ foreach ($folder in @('Desktop','Programs')) {
 
 def install(source, root):
     data = {name: (source / name).read_bytes() for name in FILES}
-    if hashlib.sha256(data["jarvis_reference.wav"]).hexdigest() != "ea8d023372e67b044007a59bd2f424c2230af6d8cabdb465349ec86e231406d7":
-        raise ValueError("Invalid recording. Extract the ZIP again.")
+    for name in ("local_routes.json", "jarvis_reference.wav"):
+        if (source / name).is_file():
+            data[name] = (source / name).read_bytes()
+    if "jarvis_reference.wav" in data and hashlib.sha256(data["jarvis_reference.wav"]).hexdigest() != "ea8d023372e67b044007a59bd2f424c2230af6d8cabdb465349ec86e231406d7":
+        raise ValueError("Invalid optional reference recording.")
     root.mkdir(parents=True, exist_ok=True)
     version = hashlib.sha256(b"".join(data.values())).hexdigest()[:12]
     folder = root / version
