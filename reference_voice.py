@@ -7,7 +7,7 @@ import shutil
 import tarfile
 import wave
 
-GREETING = "Welcome aboard, Captain. All systems online."
+GREETING = "Welcome aboard. All systems online."
 REFERENCE_SHA = "ea8d023372e67b044007a59bd2f424c2230af6d8cabdb465349ec86e231406d7"
 MODEL = "sherpa-onnx-zipvoice-distill-int8-zh-en-emilia"
 FILES = {"encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt", "lexicon.txt"}
